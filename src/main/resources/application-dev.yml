@@ -1,0 +1,56 @@
+# 开发环境配置
+
+# 服务器端口
+server:
+  port: 8080
+
+# MySQL数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/share-resource?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: 123456
+    database: 0
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+      shutdown-timeout: 100ms
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# MyBatis-Plus SQL日志输出（开发环境开启控制台打印）
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 文件上传路径
+file:
+  upload-path: D:/resource-platform/upload/
+
+# 日志级别
+logging:
+  level:
+    com.juchuanghui: debug
+    org.springframework.web: debug
+
+# 阿里云短信（请替换为真实配置）
+aliyun:
+  sms:
+    accessKeyId: YOUR_ACCESS_KEY_ID
+    accessKeySecret: YOUR_ACCESS_KEY_SECRET
+    signName: 杭州合尚山科技
+    templateCode: SMS_505605210
+    templateParam: "{code:%s}"

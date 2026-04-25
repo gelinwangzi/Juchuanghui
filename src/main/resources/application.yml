@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: after-project
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.juchuanghui.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  secret: juchuanghui-resource-platform-secret-key-2026
+  customerExpirationMinutes: 60  # 用户端登录令牌有效期（分钟）
+  adminExpirationMinutes: 60     # 管理端登录令牌有效期（分钟）
+  header: Authorization
